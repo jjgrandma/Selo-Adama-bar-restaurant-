@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Noto Sans Ethiopic', sans-serif;
+  --font-display: 'Cormorant Garamond', 'Noto Serif Ethiopic', serif;
+  --color-primary: #c99a3d;
+  --color-dark: #120e09;
+
+  /* Existing utility names are remapped to Selo's warm cultural palette. */
+  --color-gray-950: #120e09;
+  --color-gray-900: #1a140d;
+  --color-gray-800: #281e14;
+  --color-gray-750: #302317;
+  --color-gray-700: #463322;
+  --color-gray-600: #69533d;
+  --color-gray-500: #98836b;
+  --color-gray-400: #c2b39d;
+  --color-gray-300: #e1d7c8;
+
+  --color-red-700: #8f6126;
+  --color-red-600: #b57f2f;
+  --color-red-500: #d0a347;
+  --color-red-400: #e4c36f;
+  --color-green-400: #6ca06c;
+  --color-green-500: #3f7d4b;
+  --color-green-600: #2f613a;
+  --color-yellow-400: #f1c84b;
+}
+
+body {
+  background: #120e09;
+  color: #f8f1e5;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Cormorant Garamond', 'Noto Serif Ethiopic', serif;
+  letter-spacing: 0.015em;
+}
+
+.ethiopian-pattern {
+  background-image:
+    linear-gradient(30deg, rgba(208, 163, 71, 0.08) 12%, transparent 12.5%, transparent 87%, rgba(208, 163, 71, 0.08) 87.5%),
+    linear-gradient(150deg, rgba(63, 125, 75, 0.07) 12%, transparent 12.5%, transparent 87%, rgba(63, 125, 75, 0.07) 87.5%);
+  background-size: 34px 58px;
+}
+
+.ethiopian-band {
+  background: linear-gradient(90deg, #2f613a 0 33.33%, #d0a347 33.33% 66.66%, #9e3327 66.66%);
+}
+
+/* Custom Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(208, 163, 71, 0.65);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(208, 163, 71, 0);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideOutUp {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animate-fadeInScale {
+  animation: fadeInScale 0.6s ease-out forwards;
+}
+
+.animate-slideInLeft {
+  animation: slideInLeft 0.8s ease-out forwards;
+}
+
+.animate-slideInRight {
+  animation: slideInRight 0.8s ease-out forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2s infinite;
+}
+
+.animate-slideInDown {
+  animation: slideInDown 0.3s ease-out forwards;
+}
+
+/* Scroll-triggered animation classes */
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.scroll-animate.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #120e09;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b57f2f;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d0a347;
+}
+
+/* Image lazy load blur effect */
+img {
+  transition: filter 0.5s ease;
+}
+
+img.loading {
+  filter: blur(10px);
+}
+
+img.loaded {
+  filter: blur(0);
+}
